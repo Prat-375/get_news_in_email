@@ -1,20 +1,26 @@
-import smtplib, ssl
+import smtplib, ssl, json
+
+filepath = "secrets/secrets.json"
 
 def send_email(message):
 
-    host = "smtp.gmail.com"
-    port = 465
+    with open(filepath) as json_file:
+        json_data = json_file.read()
 
-    username = "prateek.nayak50@gmail.com"
-    password = "ppvgcerbzygribco"
+    data = json.loads(json_data)
 
-    receiver = "prateek.nayak50@gmail.com"
+    host = data["host"]
+    port = data["port"]
+
+    username = data["username"]
+    password = data["password"]
+
+    receiver = data["username"]
     context = ssl.create_default_context()
 
 
     with smtplib.SMTP_SSL(host, port, context=context) as server:
         server.login(username, password)
-        print(message)
         server.sendmail(username, receiver, message)
         
 if __name__ == '__main__':

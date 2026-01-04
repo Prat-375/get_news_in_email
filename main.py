@@ -24,9 +24,4 @@ combined_email_message = ("\n".join(email_message)
                           .encode('ascii', 'ignore')
                           .decode('ascii'))
 
-# print(combined_email_message)
 send_email.send_email(combined_email_message)
-
-
-# email_message = "Prateek is bad" + "\n" + "Not true"
-# send_email.send_email(email_list)
