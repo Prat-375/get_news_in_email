@@ -1,13 +1,6 @@
-import smtplib, ssl, json
+import smtplib, ssl
 
-filepath = "secrets/secrets.json"
-
-def send_email(message):
-
-    with open(filepath) as json_file:
-        json_data = json_file.read()
-
-    data = json.loads(json_data)
+def send_email(message, data):
 
     host = data["host"]
     port = data["port"]
